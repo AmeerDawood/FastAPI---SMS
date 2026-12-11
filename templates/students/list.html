@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h2>Students List</h2>
+
+    <a href="/students/add" class="btn btn-primary">
+        Add Student
+    </a>
+
+</div>
+
+<table class="table table-bordered table-hover bg-white">
+
+    <thead class="table-primary">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for student in students %}
+
+        <tr>
+
+            <td>{{ student.id }}</td>
+
+            <td>{{ student.name }}</td>
+
+            <td>{{ student.email }}</td>
+
+            <td>{{ student.age }}</td>
+
+            <td>{{ student.course }}</td>
+
+            <td>
+
+                <a
+                    href="/students/edit/{{ student.id }}"
+                    class="btn btn-warning btn-sm"
+                >
+                    Edit
+                </a>
+
+                <form
+                    action="/students/delete/{{ student.id }}"
+                    method="POST"
+                    class="d-inline"
+                >
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('Delete this student?')"
+                    >
+                        Delete
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="6" class="text-center">
+                No students found.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}
